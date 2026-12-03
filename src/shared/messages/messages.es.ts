@@ -96,6 +96,44 @@ export const messages = {
       `Cuenta bloqueada temporalmente por demasiados intentos fallidos. Intente de nuevo en ${minutes} ${minutes === 1 ? "minuto" : "minutos"}.`,
     notActivated:
       "Esta cuenta todavía no está activada. Use el enlace de activación que le enviaron.",
+    credentialsRequired: "Ingrese su usuario y su contraseña.",
+    roles: { PRINCIPAL: "Obispo", SECRETARY: "Secretario", COUNSELOR: "Consejero" },
+    login: {
+      title: "Iniciar sesión",
+      username: "Usuario",
+      password: "Contraseña",
+      submit: "Entrar",
+      activated: "Contraseña guardada. Ya puede iniciar sesión.",
+    },
+    token: {
+      activateTitle: "Active su cuenta",
+      resetTitle: "Elija una contraseña nueva",
+      greeting: (name: string) => `Hola, ${name}.`,
+      activateIntro: "Elija la contraseña con la que va a entrar al sistema.",
+      resetIntro: "Al guardarla se cerrarán las sesiones que tenga abiertas.",
+      password: "Contraseña nueva",
+      passwordHint: (min: number) => `Al menos ${min} caracteres.`,
+      confirm: "Repita la contraseña",
+      mismatch: "Las contraseñas no coinciden.",
+      submit: "Guardar contraseña",
+      expired: "Este enlace venció. Pida uno nuevo al obispo o al secretario.",
+      used: "Este enlace ya se usó o fue reemplazado por uno más nuevo. Si necesita otro, pídalo al obispo o al secretario.",
+      invalid:
+        "Este enlace no es válido. Revise que esté completo o pida uno nuevo al obispo o al secretario.",
+      backToLogin: "Ir a iniciar sesión",
+    },
+    panel: {
+      title: "Panel",
+      greeting: (name: string) => `Hola, ${name}`,
+      logout: "Cerrar sesión",
+      empty: "Todavía no hay acciones disponibles para su rol.",
+    },
+    error: {
+      title: "Algo salió mal",
+      retry: "Reintentar",
+      notFoundTitle: "No encontramos esa página",
+      backHome: "Volver al inicio",
+    },
   },
 } as const;
 
