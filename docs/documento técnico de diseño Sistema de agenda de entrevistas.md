@@ -163,7 +163,7 @@ Archivos entregados en el chat anterior: `prisma/schema.prisma` y `prisma/sql/00
 
 **Identificador único (`churchUuid`).** Cada miembro trae un `uuid` estable en el listado de origen, que se guarda como `Member.churchUuid` (único) y se usa como clave de importación. Reemplaza la clave inventada por HMAC de nombre y fecha de nacimiento que se había diseñado cuando solo se disponía del PDF: ya no hacen falta la fecha de nacimiento, el secreto `MEMBER_MATCH_SECRET` ni la conciliación manual por cambios de nombre. El `id` interno (cuid) sigue siendo la clave real del sistema y la base de los enlaces personales.
 
-**Pantalla de importación:** el CSV (`uuid`, `fullName`, `phone`, `email`) se valida con Zod (columnas obligatorias, uuid válido y sin repetidos, formato de correo); se muestra un resumen de altas, cambios de contacto, bajas y conflictos sin exponer contactos; al confirmar se hace _upsert_ por `churchUuid` (teléfono y correo cifrados), nunca se reemplaza un contacto existente por uno vacío y los que ya no figuran quedan inactivos, nunca se borran. La importación se procesa en lotes.
+**Pantalla de importación:** el CSV (`uuid`, `fullName`, `phone`, `email`) se valida con Zod (columnas obligatorias, uuid válido y sin repetidos, formato de correo); se muestra un resumen de altas, cambios de contacto, bajas y conflictos sin exponer contactos; al confirmar se hace _upsert_ por `churchUuid` (teléfono y correo cifrados), nunca se reemplaza un contacto existente por uno vacío y los que ya no figuran se eliminan. La importación se procesa en lotes.
 
 ## 10. Flujo de estados de una cita
 

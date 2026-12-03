@@ -51,6 +51,7 @@ Si falta una variable o tiene un formato inválido, la aplicación no arranca y 
 | `APP_ENCRYPTION_KEY` | Clave AES-256-GCM (base64 de 32 bytes) para datos cifrados |
 | `MEMBER_LINK_SECRET` | Firma de los enlaces personales de los miembros            |
 | `SESSION_SECRET`     | Protección de las sesiones del personal                    |
+| `APP_BASE_URL`       | URL base de la aplicación (para generar enlaces)           |
 
 Los tres secretos deben ser distintos entre sí. `.env.local` nunca se sube al repositorio. Guardar una copia de `APP_ENCRYPTION_KEY` en un gestor de contraseñas: sin ella no se pueden recuperar los datos cifrados.
 

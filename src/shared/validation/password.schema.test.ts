@@ -20,4 +20,11 @@ describe("límite de la contraseña (72 bytes)", () => {
     expect(passwordSchema.safeParse("una contraseña válida").success).toBe(true);
     expect(passwordSchema.safeParse(123).success).toBe(false);
   });
+
+  it("exige un largo mínimo de 10 caracteres", () => {
+    expect(passwordSchema.safeParse("123456789").success).toBe(false);
+    expect(passwordSchema.safeParse("1234567890").success).toBe(true);
+    const tooShort = passwordSchema.safeParse("corta");
+    expect(tooShort.error?.issues[0]?.message).toBe(messages.validation.tooShort(10));
+  });
 });

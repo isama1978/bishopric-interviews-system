@@ -1,26 +1,167 @@
 @import "tailwindcss";
 
+/*
+ * Diseño alineado con el sitio de la Iglesia (churchofjesuschrist.org): fondo blanco, mucho aire,
+ * tarjetas con borde fino y esquinas redondeadas, tipografía Open Sans y un celeste de marca.
+ * Los valores salen de medir una captura de la página; el rojo (#d50032) es el color de temporada
+ * de Navidad y se activa con data-season="navidad" en <html>.
+ *
+ * Los colores se definen como variables semánticas (surface, primary...) para poder cambiar de
+ * tema (claro, oscuro, del sistema) y de temporada sin tocar ningún componente.
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --surface: #ffffff;
+  --surface-muted: #eff0f0;
+  --border: #e6e7e7;
+  --text-strong: #212225;
+  --text: #444444;
+  --text-muted: #636870;
+
+  --primary: #007da5;
+  --primary-hover: #006a8c;
+  --primary-soft: #e6f3f8;
+  --on-primary: #ffffff;
+  --link: #006a8c;
+  --focus: #007da5;
+
+  --success: #05603a;
+  --success-soft: #ecfdf3;
+  --warning: #7a2e0e;
+  --warning-soft: #fffaeb;
+  --danger: #912018;
+  --danger-soft: #fef3f2;
+  --info: #00506b;
+  --info-soft: #e6f3f8;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Tema oscuro elegido a mano (data-theme="dark") ... */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #101214;
+  --surface-muted: #181b1f;
+  --border: #2c3036;
+  --text-strong: #f2f4f5;
+  --text: #d6d9dd;
+  --text-muted: #9ba1a8;
+
+  --primary: #007da5;
+  --primary-hover: #006a8c;
+  --primary-soft: #0f2a33;
+  --on-primary: #ffffff;
+  --link: #4cbfe3;
+  --focus: #4cbfe3;
+
+  --success: #75e0a7;
+  --success-soft: #0b2a1c;
+  --warning: #fec84b;
+  --warning-soft: #2e2308;
+  --danger: #fda29b;
+  --danger-soft: #34110e;
+  --info: #7fd3ee;
+  --info-soft: #0f2a33;
 }
 
+/* ... o el del sistema cuando no se eligió ninguno (themeMode = SYSTEM). */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --surface: #101214;
+    --surface-muted: #181b1f;
+    --border: #2c3036;
+    --text-strong: #f2f4f5;
+    --text: #d6d9dd;
+    --text-muted: #9ba1a8;
+
+    --primary: #007da5;
+    --primary-hover: #006a8c;
+    --primary-soft: #0f2a33;
+    --on-primary: #ffffff;
+    --link: #4cbfe3;
+    --focus: #4cbfe3;
+
+    --success: #75e0a7;
+    --success-soft: #0b2a1c;
+    --warning: #fec84b;
+    --warning-soft: #2e2308;
+    --danger: #fda29b;
+    --danger-soft: #34110e;
+    --info: #7fd3ee;
+    --info-soft: #0f2a33;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Temporada de Navidad: el celeste de marca pasa a ser el rojo del sitio. */
+:root[data-season="navidad"] {
+  --primary: #d50032;
+  --primary-hover: #b0002a;
+  --primary-soft: #fde8ed;
+  --link: #d50032;
+  --focus: #d50032;
+}
+:root[data-season="navidad"][data-theme="dark"] {
+  --primary-soft: #35101a;
+  --link: #ff7a95;
+  --focus: #ff7a95;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-season="navidad"]:not([data-theme]) {
+    --primary-soft: #35101a;
+    --link: #ff7a95;
+    --focus: #ff7a95;
+  }
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-strong: var(--text-strong);
+  --color-body: var(--text);
+  --color-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-link: var(--link);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --font-sans:
+    var(--font-open-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+  body {
+    background: var(--surface);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--text-strong);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  a {
+    color: var(--link);
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
 }

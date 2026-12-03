@@ -59,6 +59,43 @@ export const messages = {
     invalidEmail: "El correo no es válido.",
     duplicateUuid: (lines: readonly number[]) =>
       `El identificador está repetido en las líneas ${lines.join(", ")}.`,
+    noFile: "Seleccione un archivo CSV.",
+    notCsv: "El archivo tiene que ser un CSV (con extensión .csv).",
+    fileTooLarge: (maxKb: number) => `El archivo es demasiado grande (el máximo es ${maxKb} KB).`,
+    notUtf8:
+      "El archivo no está guardado como CSV UTF-8, así que los acentos y la ñ se leerían mal. Guárdelo de nuevo eligiendo «CSV UTF-8».",
+    columns: { uuid: "identificador", fullName: "nombre", phone: "teléfono", email: "correo" },
+    problemInLine: (line: number, column: string | null, message: string) =>
+      column === null ? `Línea ${line}: ${message}` : `Línea ${line} (${column}): ${message}`,
+    moreProblems: (count: number) => `Y ${count} problemas más.`,
+    rejectedUnreadable: "No se pudo leer el archivo. No se hizo ningún cambio.",
+    rejectedNoRows: "El archivo no tiene ninguna fila válida. No se hizo ningún cambio.",
+    summary: {
+      totalRows: "Filas con datos en el archivo",
+      created: "Miembros nuevos",
+      nameChanges: "Nombres que se actualizan",
+      phoneChanges: "Teléfonos que se agregan o actualizan",
+      emailChanges: "Correos que se agregan o actualizan",
+      contactConflicts: "Contactos cargados a mano que no se modifican",
+      reactivated: "Miembros que vuelven a figurar y se reactivan",
+      deleted: "Miembros que ya no figuran y se eliminan",
+      archived: "Miembros que ya no figuran y quedan solo como historial de entrevistas",
+      unchanged: "Sin cambios",
+      skippedRows: "Filas del archivo que no se importan",
+    },
+    noChanges: "No hay cambios para importar.",
+    largeRemovalWarning: (count: number) =>
+      `En el archivo no figuran ${count} miembros que hoy están en el padrón. Si el archivo está incompleto, se perderían datos. Revise que sea el listado completo antes de confirmar.`,
+    largeRemovalCheckbox:
+      "Entiendo que se eliminarán o archivarán esos miembros y quiero continuar.",
+    done: "Importación terminada.",
+  },
+  auth: {
+    invalidCredentials: "Usuario o contraseña incorrectos.",
+    locked: (minutes: number) =>
+      `Cuenta bloqueada temporalmente por demasiados intentos fallidos. Intente de nuevo en ${minutes} ${minutes === 1 ? "minuto" : "minutos"}.`,
+    notActivated:
+      "Esta cuenta todavía no está activada. Use el enlace de activación que le enviaron.",
   },
 } as const;
 
