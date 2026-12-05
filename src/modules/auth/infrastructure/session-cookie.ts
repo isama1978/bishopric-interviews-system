@@ -1,13 +1,9 @@
 import { cookies } from "next/headers";
-import {
-  SESSION_COOKIE_NAME_DEVELOPMENT,
-  SESSION_COOKIE_NAME_PRODUCTION,
-} from "@/shared/constants/auth.constants";
+import { sessionCookieName } from "./session-cookie-name";
+
+export { sessionCookieName };
 
 const isProduction = (): boolean => process.env.NODE_ENV === "production";
-
-export const sessionCookieName = (): string =>
-  isProduction() ? SESSION_COOKIE_NAME_PRODUCTION : SESSION_COOKIE_NAME_DEVELOPMENT;
 
 /**
  * La cookie de sesión: `httpOnly` (el JavaScript de la página no puede leerla), `secure` en

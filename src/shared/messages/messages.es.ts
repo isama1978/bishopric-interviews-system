@@ -1,6 +1,6 @@
 import { ERROR_CODES, type ErrorCode } from "@/shared/errors/error-codes";
 /**
- * Textos de la interfaz en español (voseo rioplatense).
+ * Textos de la interfaz en español, dirigidos a «usted» (neutro).
  *
  * Es el único lugar donde se escriben los textos visibles: los componentes y las rutas
  * los toman de acá. Los mensajes nunca incluyen datos personales ni detalles internos.
@@ -89,6 +89,49 @@ export const messages = {
     largeRemovalCheckbox:
       "Entiendo que se eliminarán o archivarán esos miembros y quiero continuar.",
     done: "Importación terminada.",
+    screen: {
+      title: "Importar padrón",
+      intro:
+        "Suba el archivo CSV del padrón. Primero se muestra qué cambiaría; no se modifica nada hasta que confirme.",
+      backToPanel: "Volver al panel",
+      fileLabel: "Archivo del padrón",
+      fileHint: (maxKb: number) => `Archivo .csv guardado como UTF-8, de hasta ${maxKb} KB.`,
+      review: "Revisar archivo",
+      reviewing: "Revisando…",
+      summaryTitle: "Qué cambiaría",
+      problemsTitle: "Líneas que no se importan",
+      confirm: "Confirmar importación",
+      confirming: "Importando…",
+    },
+  },
+  members: {
+    title: "Miembros",
+    intro: "Busque a un miembro por su nombre para ver, cargar o corregir su teléfono.",
+    backToPanel: "Volver al panel",
+    backToSearch: "Volver a la búsqueda",
+    search: {
+      label: "Buscar miembro",
+      hint: (min: number) => `Escriba al menos ${min} letras del nombre o del apellido.`,
+      searching: "Buscando…",
+      noResults: "No hay miembros que coincidan.",
+    },
+    status: { withPhone: "Con teléfono", withoutPhone: "Sin teléfono" },
+    phone: {
+      invalid: "El teléfono no es válido.",
+      invalidChars:
+        "El teléfono solo puede tener números, espacios, guiones, puntos y paréntesis (y un «+» al principio).",
+      tooFewDigits: (min: number) => `El teléfono tiene que tener al menos ${min} números.`,
+      tooManyDigits: (max: number) => `El teléfono no puede tener más de ${max} números.`,
+      label: "Teléfono",
+      hint: "Con código de área. Déjelo vacío para borrarlo. Lo que cargue a mano no lo reemplaza la importación del padrón.",
+      save: "Guardar teléfono",
+      saving: "Guardando…",
+      saved: "Teléfono guardado.",
+      cleared: "Se borró el teléfono.",
+      missingWarning:
+        "Sin teléfono no se pueden enviar el enlace personal ni los avisos por WhatsApp.",
+    },
+    whatsapp: { missing: "Falta el teléfono.", loadPhone: "Cargar teléfono" },
   },
   auth: {
     invalidCredentials: "Usuario o contraseña incorrectos.",
@@ -127,6 +170,18 @@ export const messages = {
       greeting: (name: string) => `Hola, ${name}`,
       logout: "Cerrar sesión",
       empty: "Todavía no hay acciones disponibles para su rol.",
+      actions: {
+        importMembers: {
+          title: "Importar padrón",
+          description: "Actualice el listado de miembros con el archivo CSV del padrón.",
+          open: "Importar",
+        },
+        members: {
+          title: "Miembros",
+          description: "Busque a un miembro y cargue o corrija su teléfono.",
+          open: "Buscar",
+        },
+      },
     },
     error: {
       title: "Algo salió mal",
@@ -149,11 +204,11 @@ export const errorMessages: Record<ErrorCode, string> = {
   [ERROR_CODES.NOT_AUTHENTICATED]: messages.errors.unauthenticated,
   [ERROR_CODES.FORBIDDEN]: messages.errors.forbidden,
   [ERROR_CODES.NOT_FOUND]: messages.errors.notFound,
-  [ERROR_CODES.SLOT_ALREADY_TAKEN]: "Ese horario ya no está disponible. Elige otro.",
+  [ERROR_CODES.SLOT_ALREADY_TAKEN]: "Ese horario ya no está disponible. Elija otro.",
   [ERROR_CODES.MEMBER_ALREADY_BOOKED]: "Ya tiene una entrevista en ese horario.",
-  [ERROR_CODES.SLOT_NOT_OFFERED]: "Ese horario no forma parte de la agenda. Elige otro.",
+  [ERROR_CODES.SLOT_NOT_OFFERED]: "Ese horario no forma parte de la agenda. Elija otro.",
   [ERROR_CODES.LEADER_NOT_AVAILABLE]:
-    "Esa persona no está disponible para entrevistas. Elige otra.",
+    "Esa persona no está disponible para entrevistas. Elija otra.",
   [ERROR_CODES.FORBIDDEN_LEADER_FOR_CATEGORY]:
     "Este tipo de entrevista solo la puede atender el obispo.",
   [ERROR_CODES.OVERBOOKING_LIMIT_REACHED]: "Se alcanzó el máximo de sobreturnos de este día.",

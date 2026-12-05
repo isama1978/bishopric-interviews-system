@@ -14,8 +14,12 @@
  * - Sin contenedor de dependencias: funciones y objetos simples.
  */
 
+import type { MemberContactDeps } from "@/modules/members/application/member-contact";
 import type { MemberImportDeps } from "@/modules/members/application/member-import";
+import type { MemberSearchDeps } from "@/modules/members/application/member-search";
+import { createPrismaMemberContactStore } from "@/modules/members/infrastructure/prisma-member-contact-store";
 import { createPrismaMemberImportStore } from "@/modules/members/infrastructure/prisma-member-import-store";
+import { createPrismaMemberSearchStore } from "@/modules/members/infrastructure/prisma-member-search-store";
 import { createStaffAuth, type StaffAuth } from "@/modules/auth/application/staff-auth";
 import type { StaffTokenDeps } from "@/modules/auth/application/staff-tokens";
 import { createPrismaStaffAuthStore } from "@/modules/auth/infrastructure/prisma-staff-auth-store";
@@ -60,4 +64,13 @@ export const getMemberImportDeps = once<MemberImportDeps>(() => ({
   store: createPrismaMemberImportStore(getPrisma()),
   cipher: getCipher(),
   clock: systemClock,
+}));
+
+export const getMemberContactDeps = once<MemberContactDeps>(() => ({
+  store: createPrismaMemberContactStore(getPrisma()),
+  cipher: getCipher(),
+}));
+
+export const getMemberSearchDeps = once<MemberSearchDeps>(() => ({
+  store: createPrismaMemberSearchStore(getPrisma()),
 }));
